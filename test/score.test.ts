@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import {
+  METHOD,
   METHOD_1,
   METHOD_2,
   METHOD_2_1,
+  METHOD_2_3,
   calculateCountedCost,
   calculateFirmPoints,
   findPayoutProof,
@@ -140,8 +142,8 @@ describe('the counted cost and the score', () => {
     // A plan that costs nothing is the best there is, and the others are measured against the lowest that costs something.
     expect([calculateScore(0, 10_000), calculateScore(10_000, 10_000)]).toEqual([100, 100]);
   });
-  test('counted costs too close to tell apart share a place', () => {
-    const shown = (costs: number[], within = 2) =>
+  test('every counted cost has a place of its own. Until version 2.3 close ones shared one', () => {
+    const shown = (costs: number[], within: number | null = 2) =>
       assignPlaces(costs, within).map((p) => `${p.position}${p.tied ? '=' : ''}`);
     // 2% of 10,000 is 200: 10,200 still shares, 10,201 does not. A run is measured from its first plan, so it cannot creep.
     expect(shown([10_000, 10_200, 10_201, 10_400, 10_406, 20_000])).toEqual([
@@ -154,6 +156,7 @@ describe('the counted cost and the score', () => {
     ]);
     expect(shown([10_000, 10_000, 10_001], 0)).toEqual(['1=', '1=', '3']);
     expect(shown([0, 0, 5])).toEqual(['1=', '1=', '3']);
+    expect(shown([10_000, 10_000, 10_001], null)).toEqual(['1', '2', '3']);
     expect(shown([])).toEqual([]);
   });
 });
@@ -224,6 +227,24 @@ describe('a ranking by counted cost', () => {
     expect(g!.rows.slice(0, 2).map((r) => [r.position, r.tied, r.firm, r.counted])).toEqual([
       [1, true, 'bob', 12_000],
       [1, true, 'ann', 12_000],
+    ]);
+  });
+  test('since version 2.4 no two plans share a place, and the order is the one there was', () => {
+    // Bob counts as the same as Ann and costs less. Cat is 1% behind them.
+    const plans = prices(12_000, 10_000, 9_000, 30_000);
+    const places = (method: typeof METHOD) =>
+      run(plans, withProof(four), method)[0]!.rows.map((r) => [r.position, r.tied, r.firm]);
+    expect(places(METHOD_2_3)).toEqual([
+      [1, true, 'bob'],
+      [1, true, 'ann'],
+      [1, true, 'cat'],
+      [4, false, 'dee'],
+    ]);
+    expect(places(METHOD)).toEqual([
+      [1, false, 'bob'],
+      [2, false, 'ann'],
+      [3, false, 'cat'],
+      [4, false, 'dee'],
     ]);
   });
   test('too few firms: a plain list in order of cost, with no score and no places', () => {

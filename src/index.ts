@@ -31,6 +31,7 @@ export {
   METHOD_2_1,
   METHOD_2_2,
   METHOD_2_3,
+  METHOD_2_4,
   type Method,
   type ScoreSettings,
 } from './method.ts';

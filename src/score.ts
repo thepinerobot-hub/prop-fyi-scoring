@@ -174,14 +174,19 @@ export function calculateScore(counted: number, best: number): number {
 }
 
 /**
- * Places for counted costs that are already in order, lowest first. Costs within `tieWithin`
- * percent of the first of their run share its place: a gap that small could turn around with any
- * small change, so it is not shown as a difference.
+ * Places for counted costs that are already in order, lowest first: 1, 2, 3.
+ *
+ * Until version 2.3 close plans shared a place. With a number in `tieWithin`, costs within so many
+ * percent of the first of their run get its place, and the next one skips the places they use: 1,
+ * 1, 3.
  */
 export function assignPlaces(
   counted: readonly number[],
-  tieWithin: number,
+  tieWithin: number | null,
 ): { position: number; tied: boolean }[] {
+  if (tieWithin === null) {
+    return counted.map((_cost, index) => ({ position: index + 1, tied: false }));
+  }
   const positions: number[] = [];
   let firstOfRun = 0;
   for (const [index, cost] of counted.entries()) {

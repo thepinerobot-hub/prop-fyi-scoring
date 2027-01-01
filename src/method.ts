@@ -36,8 +36,11 @@ export interface ScoreSettings {
   readonly reviewStart: { readonly score: number; readonly count: number };
   /** The review scores that give 0 points and 100 points. */
   readonly reviewScale: { readonly from: number; readonly to: number };
-  /** Plans whose counted costs are this close, in percent, share a place. */
-  readonly tieWithin: number;
+  /**
+   * Plans whose counted costs are this close, in percent, share a place. Null: every plan has a
+   * place of its own, however close another one is (since version 2.4).
+   */
+  readonly tieWithin: number | null;
 }
 
 /** One version of the method: all the settings that decide a plan's cost, place and score. */
@@ -166,5 +169,17 @@ export const METHOD_2_3: Method = {
   sizeWithin: 25,
 };
 
+/**
+ * Version 2.4, 1 January 2027: every plan has a place of its own. Until then plans whose counted
+ * costs were within 2% shared one: two of them stood ninth, and nobody tenth. The order of the
+ * plans is the one of version 2.3. Only the numbers are others.
+ */
+export const METHOD_2_4: Method = {
+  ...METHOD_2_3,
+  version: '2.4',
+  since: '2027-01-01',
+  score: { ...METHOD_2_3.score!, tieWithin: null },
+};
+
 /** The method the site runs on. */
-export const METHOD: Method = METHOD_2_3;
+export const METHOD: Method = METHOD_2_4;

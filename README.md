@@ -16,7 +16,7 @@ counted cost  = cost x (1 + payout margin) x (1 + review margin)
 score         = 100 x lowest counted cost in the group / this plan's counted cost
 ```
 
-The lowest counted cost comes first. Counted costs within 2% of each other share a place.
+The lowest counted cost comes first, and every plan has a place of its own. Of two plans that count as the same, the one that costs less comes first.
 
 | What can be checked about the firm's payouts | Added to the cost |
 |---|---|
@@ -36,7 +36,7 @@ Weak reviews add up to 15%: nothing at the top of the scale, all of it at the bo
 For every plan with a place, the site shows what it costs, and what is added for payout proof and for reviews. That is all it takes:
 
 ```ts
-import { assignPlaces, calculateCountedCost, calculateScore, METHOD } from './src/index.ts';
+import { calculateCountedCost, calculateScore } from './src/index.ts';
 
 // The cost in cents. What is added for payout proof and for reviews, in percent.
 const plans = [
@@ -49,10 +49,9 @@ const plans = [
 const rows = plans
   .map((plan) => ({ ...plan, counted: calculateCountedCost(plan.cost, plan) }))
   .sort((a, b) => a.counted - b.counted);
-const places = assignPlaces(rows.map((row) => row.counted), METHOD.score!.tieWithin);
 
 for (const [index, { name, counted }] of rows.entries()) {
-  console.log(places[index]!.position, name, calculateScore(counted, rows[0]!.counted));
+  console.log(index + 1, name, calculateScore(counted, rows[0]!.counted));
 }
 ```
 
@@ -60,7 +59,7 @@ Save it as `redo.ts` in this folder and run `node redo.ts` (Node 24 or later). I
 
 ```
 1 Plan A 100
-1 Plan D 98.4
+2 Plan D 98.4
 3 Plan B 84.3
 4 Plan C 55.9
 ```

@@ -2,6 +2,18 @@
 
 The settings are data: [src/method.ts](src/method.ts). A change is a new version with its date and its reason. The old versions stay, so an old ranking can be made again.
 
+## Version 2.4, 1 January 2027
+
+Every plan has a place of its own. Everything else is version 2.3, and the order of the plans is the same.
+
+| Setting | Value | Why |
+|---|---|---|
+| Shared place | none | Two plans with the same number look like a mistake, and so does the number that is missing after them: 9, 9, 11. Somebody who looks for the tenth plan finds none |
+
+- **Two plans that count as the same:** the one that costs less comes first, then the one with the lower cost for each $1,000 of max loss, then the firm's name from A to Z. It was the order inside a shared place before.
+- **A small gap is still a small gap.** Two plans that are 1% apart can change places with any small change of a price. That was the reason to let them share one. The score says it now: both of them show nearly the same.
+- **Old rankings:** in versions 2.0 to 2.3 plans still share places.
+
 ## Version 2.3, 29 December 2026
 
 An account in another currency is ranked by its number only while it is worth about that many dollars. Everything else is version 2.2.
@@ -103,7 +115,7 @@ The first form turned the cost into points from 0 to 100 around the usual cost o
 
 ## Places
 
-Plans whose counted costs are within 2% of the first of their run share its place. The run is measured from its first plan, so a chain of small gaps cannot carry a place far.
+Since version 2.4 every plan has a place of its own. In versions 2.0 to 2.3 plans whose counted costs were within 2% of the first of their run shared its place. The run was measured from its first plan, so a chain of small gaps could not carry a place far.
 
 What the settings do, tried on the real plans of 28 December 2026 in 45 rankings:
 

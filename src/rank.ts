@@ -40,7 +40,7 @@ export interface RankRow extends PlanNumbers {
   position: number | null;
   /**
    * Another plan shares its place: the same cost, or with a score, a counted cost too close to tell
-   * apart.
+   * apart. Never since version 2.4.
    */
   tied: boolean;
   /**
