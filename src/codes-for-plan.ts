@@ -23,6 +23,8 @@ export interface CodePrice {
  * A code that pays the site is passed over, so no deal with a firm can move one of its plans.
  *
  * `listSince`: when the list price last changed. A test from before then no longer holds.
+ * `isBuyingAgain`: the buyer has bought from the firm before, so a code for new customers is passed
+ * over too.
  */
 export function findBestCode(
   codes: readonly Code[],
@@ -31,10 +33,12 @@ export function findBestCode(
   method: Method,
   now: string,
   listSince: string | null = null,
+  isBuyingAgain = false,
 ): CodePrice | null {
   let best: CodePrice | null = null;
   for (const code of codes) {
     if (code.paysTheSite || !isCodeForPlan(code, plan)) continue;
+    if (isBuyingAgain && code.newCustomersOnly) continue;
     const proof = findProof(code, plan.id, method, now, listSince);
     if (!proof || proof.after >= listCents) continue;
     const candidate: CodePrice = { code, price: proof.after };

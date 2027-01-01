@@ -4,7 +4,8 @@
  *
  * Version 1 never saw which firm a plan belongs to, except to count firms in a group. Since version
  * 2 a plan's place also depends on what can be checked about its firm's payouts, by one rule that
- * is the same for every firm.
+ * is the same for every firm. Since version 3 it depends on the plan's own rules as well: how much
+ * room the account gives, and how hard its test is.
  *
  * A change to the method is a new version. The old ones stay here, so an old ranking can be made
  * again. Each version is written as the one before it plus what changed. METHOD.md gives the reason
@@ -41,6 +42,15 @@ export interface ScoreSettings {
    * place of its own, however close another one is (since version 2.4).
    */
   readonly tieWithin: number | null;
+}
+
+/** How the tries of a test are worked out (`tries.ts`). */
+export interface TriesSettings {
+  /**
+   * Where a max loss that trails once a day stands between one that never moves (0) and one that
+   * trails live (1).
+   */
+  readonly endOfDay: number;
 }
 
 /** One version of the method: all the settings that decide a plan's cost, place and score. */
@@ -81,6 +91,16 @@ export interface Method {
   readonly changedDays: number;
   /** What puts the plans of a group in order: the cost alone, or the score. */
   readonly order: 'cost' | 'score';
+  /**
+   * Set: the fee of a test counts once for every try the test takes on even odds. Null: it counts
+   * once, as if every test were passed first time (up to version 2.3).
+   */
+  readonly tries: TriesSettings | null;
+  /**
+   * True: the order goes by what each $1,000 of max loss costs. False: by the fees as they are,
+   * whatever room the account gives (up to version 2.3).
+   */
+  readonly perMaxLoss: boolean;
   /** The settings of the score. Only with order "score". */
   readonly score?: ScoreSettings;
 }
@@ -101,6 +121,8 @@ export const METHOD_1: Method = {
   sizeWithin: null,
   changedDays: 7,
   order: 'cost',
+  tries: null,
+  perMaxLoss: false,
 };
 
 /** The score as version 2.0 set it. */
@@ -181,5 +203,28 @@ export const METHOD_2_4: Method = {
   score: { ...METHOD_2_3.score!, tieWithin: null },
 };
 
+/**
+ * Version 3.0, 1 January 2027: the order goes by what each $1,000 of max loss costs until you are
+ * funded, on even odds. Until then it went by the fees alone, as if every test were passed first
+ * time and every account gave the same room. On the plans of that day the max loss of one ranking
+ * went from 1% to 12% of the account, and the first place went to a plan with less room than usual
+ * twice as often as to one with more. Two things are new, and METHOD.md has the reasons:
+ *
+ * - The fee of a test counts once for every try it takes on even odds, by its targets, its max loss
+ *   and how that max loss moves.
+ * - The sum of the fees counts for each $1,000 of max loss.
+ *
+ * The margins for the firm stay as they were, and every plan keeps a place of its own.
+ */
+export const METHOD_3: Method = {
+  ...METHOD_2_4,
+  version: '3.0',
+  since: '2027-01-01',
+  // Halfway: a limit that moves once a day is harder than a fixed one and easier than a live one,
+  // and how much depends on how large a trader's days are. Firms price it about halfway too.
+  tries: { endOfDay: 0.5 },
+  perMaxLoss: true,
+};
+
 /** The method the site runs on. */
-export const METHOD: Method = METHOD_2_4;
+export const METHOD: Method = METHOD_3;

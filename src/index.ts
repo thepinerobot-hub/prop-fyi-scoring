@@ -10,8 +10,9 @@
  *   codes.ts            a discount code as the firm advertises it: which plans, how much off
  *   code-proofs.ts      what a checkout showed for a code, and how long that holds
  *   codes-for-plan.ts   the code that counts for a plan, and the ones that are only advertised
- *   cost.ts             what a plan costs to pass, part by part
- *   score.ts            what a firm's payout proof and reviews add to that cost, the score, places
+ *   tries.ts            how often a test is bought until it is passed, on even odds
+ *   cost.ts             what a plan costs to pass, part by part, and what the order starts from
+ *   score.ts            what a firm's payout proof and reviews add to that, the score, places
  *   unranked.ts         the reasons a plan is listed without a position
  *   rank.ts             all of it together: every plan in its group, in order
  *   scenario.ts         the cost calculator: what a plan costs when you fail or need more months
@@ -32,13 +33,16 @@ export {
   METHOD_2_2,
   METHOD_2_3,
   METHOD_2_4,
+  METHOD_3,
   type Method,
   type ScoreSettings,
+  type TriesSettings,
 } from './method.ts';
 export { countAnsweredCoreFacts, isAnswered } from './facts.ts';
 export { isCodeForPlan, isLive, priceWith, findAdvertisedShare } from './codes.ts';
 export { isCounted, findProof, noEffectOn, provenPlanIds } from './code-proofs.ts';
 export { findAdvertisedCodes } from './codes-for-plan.ts';
+export { calculateTries } from './tries.ts';
 export { DOLLARS, calculatePlanNumbers, type CostPart, type Rates } from './cost.ts';
 export {
   calculateCountedCost,

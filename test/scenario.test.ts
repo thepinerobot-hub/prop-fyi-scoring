@@ -3,8 +3,7 @@ import { calculateScenario, type ScenarioPlan } from '../src/scenario.ts';
 
 const base: ScenarioPlan = {
   today: 10_000,
-  list: 12_500,
-  codeOnce: false,
+  again: 10_000,
   monthly: false,
   activation: 0,
   reset: null,
@@ -23,11 +22,10 @@ describe('what a plan really costs', () => {
       earnBack: 12_500,
     });
   });
-  it('adds a new purchase for every failed try, at the list price when the code works once', () => {
+  it('adds a new purchase for every failed try, at the price of a buyer who comes back', () => {
     expect(calculateScenario(base, { ...once, fails: 2 }).total).toBe(30_000);
-    expect(calculateScenario({ ...base, codeOnce: true }, { ...once, fails: 2 }).total).toBe(
-      35_000,
-    );
+    // The code of today only works once: $125 for every further try.
+    expect(calculateScenario({ ...base, again: 12_500 }, { ...once, fails: 2 }).total).toBe(35_000);
   });
   it('uses the reset fee when you choose it and it exists', () => {
     expect(
@@ -48,7 +46,7 @@ describe('what a plan really costs', () => {
     });
   });
   it('gives back only the price of the test you passed', () => {
-    const p = { ...base, refund: 'cash_on_pass' as const, codeOnce: true };
+    const p = { ...base, refund: 'cash_on_pass' as const, again: 12_500 };
     expect(calculateScenario(p, once).total).toBe(0);
     expect(calculateScenario(p, { ...once, fails: 1 }).total).toBe(10_000);
   });

@@ -2,6 +2,81 @@
 
 The settings are data: [src/method.ts](src/method.ts). A change is a new version with its date and its reason. The old versions stay, so an old ranking can be made again.
 
+## Version 3.0, 1 January 2027
+
+The order goes by what each $1,000 of max loss costs until you are funded, on even odds. The margins for the firm, and a place of its own for every plan, are version 2.4.
+
+`until funded = price today + price of a further try × (tries − 1) + fee after passing − cash back on passing`
+
+`counted cost = until funded ÷ max loss × 1,000 × (1 + payout margin) × (1 + review margin)`, in whole cents for each $1,000 of max loss. The lowest counted cost comes first, and the score is worked out as before.
+
+**What set it off.** Until this version a plan counted as its fees, as if every test were passed first time and every account of one size gave the same room. The plans of 1 January 2027 at 14:00 UTC showed that neither holds: 2,674 plans of 77 firms, in 73 rankings with places. The figures of this version are of that data.
+
+- Inside one ranking the max loss went from 1% to 12% of the account. A "$100,000 account" can be closed after a loss of $1,000 or of $12,000.
+- The cheapest plans were the tight ones. The first place went to a plan with less room than the middle plan of its ranking in 35 of the 73 rankings, and to one with more room in 16.
+- Firms sell one plan in many forms, and the form with the hardest rules costs the least. In an order by fees alone that form stands first every time.
+
+| Setting | Value | Why |
+|---|---|---|
+| Tries | On even odds | See "Why even odds" |
+| A max loss that never moves, or moves up one time | `1 + target ÷ max loss` tries for each phase | On even odds the account reaches the target before the max loss in `max loss ÷ (max loss + target)` of all tries. A target as large as the max loss: one time in two |
+| A max loss that trails live | `e^(target ÷ max loss)` tries while the target is the smaller one, `e × target ÷ max loss` above that | The room does not grow while the account wins, so the same bet is won less often: one time in 2.72 for a target as large as the max loss. Above that the limit has reached the starting balance and stays there |
+| A max loss that trails once a day | Halfway between the two | It is harder than a fixed one and easier than a live one. How much depends on how large a trader's days are, so the sum takes the middle. Firms price it there too, see below |
+| Several phases | The tries of each, multiplied | Every phase has to be won |
+| A plan without a test | 1 try | An instant account is funded at once |
+| What a try costs | The price of today. After the first try: the price without a code that only works for new customers | Whoever buys a second time is no new customer. The fee after passing counts once. Cash that comes back on passing is the fee of the try that passes. On 1 January 2027 no plan on sale gave cash back on passing |
+| What the fees are counted for | Each $1,000 of max loss | See "Why the max loss" |
+
+### Why even odds
+
+A test is a bet: win the target before you lose the max loss. How often it is won depends on who trades, and nobody outside the firms knows that. The sum before this version took one trader all the same: the one who passes first time, whatever the rules. Even odds is the one case that takes no number about the trader. A trade is as likely to win a dollar as to lose one, and the answer follows from the rules alone.
+
+- **It is arithmetic, not a forecast.** Without an edge no way of sizing trades wins a test more often than this. The figures firms publish themselves are mostly lower.
+- **It counts the rules that change the odds for every trader:** the target, the max loss, and whether the max loss trails. A harder test never counts as less.
+- **It counts who carries the risk.** A plan that is mostly paid after passing costs little at every failed try. Under the old sum its whole fee counted, as if nobody ever failed.
+- **It decides a lot, so it is said here.** Without the tries the first place is another one in 21% of the rankings. With every test counted as somewhat easier or harder than even odds, the tries to the power 0.75 or 1.25, it is another one in 7% and in 3%.
+
+### Why the max loss
+
+The size in a plan's name is not what a trader gets. The max loss is: the most the account can lose before it is closed. An instant account has no test at all, so its price buys nothing else. A ranking is still one market, one kind of test and one size, and inside it every plan is counted for the same amount of room.
+
+### What the firms' own prices say
+
+A firm that sells one plan in two forms prices the difference itself. Such pairs were measured on the plans of 1 January 2027: two plans of one firm, one market, one kind of test and one size that differ in a single rule. Each firm counts once.
+
+| The same plan, with | Costs | Pairs |
+|---|---|---|
+| A max loss that never moves, in place of one that trails | 35% more | 79 at 3 firms |
+| A max loss that trails once a day, in place of live | 23% more | 71 at 7 firms |
+| Twice the max loss | 80% more | 106 at 8 firms |
+| A lower profit target | 20% more | 56 at 5 firms |
+| No consistency rule, or a looser one | 15% more | 398 at 11 firms |
+| No daily loss limit | 24% more | 216 at 14 firms |
+
+- **The sum agrees where it speaks.** For the usual futures test, a target one and a half times the max loss, it gives 2.5 tries with a fixed max loss, 3.29 with one that trails once a day and 4.08 with one that trails live: 32% and 24% apart, where firms charge 35% and 23%.
+- **Firms charge for room nearly in step with it.** The sum counts room in step, and the better odds that come with more room on top. So a plan with more room at the same price for each $1,000 counts as the better one.
+- **No setting was taken from these prices.** They were looked at after the sum was written down, and they are no part of it.
+
+### What was decided against
+
+- **The firms' price gaps as margins.** They move with every price list, only somebody who holds all plans can redo them, and a plan's counted cost would depend on what other firms charge.
+- **A consistency rule and a daily loss limit.** Neither changes the odds for a trader who keeps every day small, so the arithmetic has nothing to say, and what they cost depends on how somebody trades. Firms do sell them cheaper. A plan can look like a bargain because of them, so the site shows both on every plan and filters on them.
+- **The share of the profit.** It changes what is earned after funding, not what getting funded costs.
+- **What happens after funding:** how the max loss moves on the funded account, and the rules for payouts. An instant account is counted by its price and its max loss alone, also when that max loss trails.
+- **Pass rates that firms publish.** Few firms publish one, and each counts it another way: by test, by trader, by month.
+- **A reset that costs less than the plan.** Every further try counts the price of the plan. Three plans in ten do not say what a reset costs.
+- **Where a trailing max loss stops.** It counts as stopping at the starting balance, which nearly all do. One that never stops is harder than the sum says.
+
+### What it rests on
+
+- **The max loss is the test's.** Where the funded account has another one, the firm's note on the site says so.
+- **A profit target is a percent of the size the plan is sold as.** A test that runs on a smaller balance has to be recorded on that footing too, target and max loss alike. Otherwise it counts too many tries.
+- **A test whose target or kind of max loss the firm does not publish gets no place,** with the reason. No plan was in that position on 1 January 2027.
+- **Old rankings:** versions 1.0 to 2.4 count every test once and the fees as they are (`tries` is null, `perMaxLoss` is false).
+
+### What it moved
+
+On the plans of 1 January 2027, against version 2.4: another first place in 47% of the 73 rankings, and another top three in 79%. Each half decides about as much. Without the tries the first place is another one in 21% of the rankings and the top three in 42%. Without the max loss it is 23% and 48%. By 18:45 UTC the same day ten more firms had come in (87 firms, 3,011 plans, 74 rankings): 51% and 81%, and the same plans had a place under both versions.
 ## Version 2.4, 1 January 2027
 
 Every plan has a place of its own. Everything else is version 2.3, and the order of the plans is the same.
@@ -69,10 +144,10 @@ Since this version payouts count in the order.
 | Shared place | counted costs within 2% | See "Places" |
 | Score | Against the lowest counted cost of the ranking | It reads directly: 80 means that the first plan counts as a fifth less. There is no cap at either end, so two plans only get the same score when they count as the same |
 
-Three things hold by the way the sum is built, and tests keep them ([test/score.test.ts](test/score.test.ts)):
+Three things hold by the way the sum is built, and tests keep them ([test/score.test.ts](test/score.test.ts), [test/tries.test.ts](test/tries.test.ts)):
 
-- A plan's counted cost moves only when its own price or its own firm's proof moves. Another firm's price can move a plan's place and its score, never what it counts as.
-- A higher price never moves a plan up, and less proof never moves a firm's plans up.
+- A plan's counted cost moves only when its own price, its own rules or its own firm's proof move. Another firm's price can move a plan's place and its score, never what it counts as.
+- A higher price never moves a plan up, and less proof never moves a firm's plans up. Since version 3 the same holds for less room, a higher target and a max loss that trails more.
 - The order does not depend on the order the plans come in.
 
 ### Where the margins come from
@@ -117,7 +192,16 @@ The first form turned the cost into points from 0 to 100 around the usual cost o
 
 Since version 2.4 every plan has a place of its own. In versions 2.0 to 2.3 plans whose counted costs were within 2% of the first of their run shared its place. The run was measured from its first plan, so a chain of small gaps could not carry a place far.
 
-What the settings do, tried on the real plans of 28 December 2026 in 45 rankings:
+What the settings do under version 3.0, tried on the real plans of 1 January 2027 in 73 rankings:
+
+- Between two neighbours in a ranking the counted cost differs by 2.4% in the middle case. Nearly half of all pairs are within 2%, and 3% count as exactly the same.
+- A max loss that trails once a day counted as a fixed one gives another first place in 7% of the rankings, and counted as a live one in none.
+- Moving the margin for a firm's own figure anywhere between 10% and 30% gives another first place in at most 8%, and the margin for no figure between 25% and 45% in at most 1%.
+- Halving every payout margin, or making each half as large again, gives another first place in 1% and in 10%.
+- Without reviews the first place is another one in 5% of the rankings and the top three in 15%.
+- A fee that comes back with the first payout, counted as a refund, gives another first place in 10%. Under version 2.1 it was 53%: a refund comes once, and the test is paid for at every try.
+
+What they did under version 2.1, tried on the real plans of 28 December 2026 in 45 rankings:
 
 - Between two neighbours in a ranking the counted cost differs by 3.9% in the middle case. One pair in three is within 2%, and one in ten counts as exactly the same.
 - Moving the margin for a firm's own figure to 15%, 25% or 30% gives another first place in at most 4% of the rankings, and to 10% in 9%.

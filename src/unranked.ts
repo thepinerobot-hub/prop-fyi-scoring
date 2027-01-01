@@ -14,6 +14,8 @@ export type Unranked =
   | 'price_unknown'
   | 'fee_unknown'
   | 'max_loss_unknown'
+  | 'target_unknown'
+  | 'limit_unknown'
   | 'too_few_facts'
   | 'stale'
   | 'no_rate'
@@ -27,6 +29,8 @@ export const UNRANKED_TEXT: Record<Unranked, string> = {
   price_unknown: 'The firm does not publish a price for it.',
   fee_unknown: 'It has an activation fee, but the firm does not say how much.',
   max_loss_unknown: 'The firm does not publish the max loss.',
+  target_unknown: 'The firm does not publish the profit target of its test.',
+  limit_unknown: 'The firm does not say how the max loss moves.',
   too_few_facts: 'The firm publishes too few of the core facts.',
   stale: 'We have not been able to read its page lately.',
   no_rate: 'We have no exchange rate for its currency today.',
@@ -73,6 +77,9 @@ export function findUnrankedReason(
   if (numbers.cost === null) return 'fee_unknown';
   // Both amounts are known here, so what is missing is the rate to turn them into dollars.
   if (numbers.costUsd === null || numbers.maxLossUsd === null) return 'no_rate';
+  if (numbers.tries === null) return findMissingTestRule(plan);
+  // Only a max loss of nothing leaves the order without a number to start from.
+  if (numbers.base === null) return 'max_loss_unknown';
 
   if (method.sizeWithin !== null) {
     if (accountRate === undefined) return 'no_rate';
@@ -82,6 +89,20 @@ export function findUnrankedReason(
   if (coreKnown < method.minCoreFacts) return 'too_few_facts';
   if (isStaleTooLong(plan, method, now)) return 'stale';
   return null;
+}
+
+/**
+ * Why the tries of a plan's test cannot be worked out: which of the rules they rest on is missing.
+ * Only asked under a method that counts the tries.
+ */
+function findMissingTestRule(plan: Plan): Unranked {
+  const { profitTargets, drawdownType, maxLoss } = plan.facts;
+  // Nothing is said about the firm while we have not looked ourselves.
+  if (profitTargets.state === 'not_checked') return 'not_checked';
+  if (profitTargets.state === 'not_published') return 'target_unknown';
+  // A max loss of nothing cannot be divided by, however it moves.
+  if (maxLoss.state === 'known' && !maxLoss.value) return 'max_loss_unknown';
+  return drawdownType.state === 'not_checked' ? 'not_checked' : 'limit_unknown';
 }
 
 /**

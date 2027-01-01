@@ -2,8 +2,8 @@
  * The cost calculator: what a plan really costs when it does not go to plan. More months, failed
  * tries, fees after passing.
  *
- * The ranking counts the cost of passing first time (`cost.ts`). Here a visitor picks how it goes
- * for them, and the sum follows. Runs in the browser. All amounts are cents, in the currency of the
+ * The ranking counts the tries a test takes on even odds (`cost.ts`). Here a visitor picks how it
+ * goes for them, and the sum follows. Runs in the browser. All amounts are cents, in the currency of the
  * plan's fees.
  */
 
@@ -11,10 +11,11 @@
 export interface ScenarioPlan {
   /** Price today, with a code that counts. Cents. */
   today: number;
-  /** Price without the code. */
-  list: number;
-  /** The code only works for a first purchase, so buying again costs the list price. */
-  codeOnce: boolean;
+  /**
+   * What the plan costs when it is bought again: the price of today, unless a code that only works
+   * for a first purchase made it. Then the lowest price without such a code (`priceAgain`).
+   */
+  again: number;
   /** The price is paid every month until you pass. */
   monthly: boolean;
   /** Null when the firm does not publish it. */
@@ -74,7 +75,7 @@ export function calculateScenario(plan: ScenarioPlan, choice: Choice): ScenarioO
   const fails = Math.max(0, Math.trunc(choice.fails));
   // Without a published reset fee the only way on is to buy again.
   const usesResets = choice.after === 'reset' && plan.reset !== null;
-  const nextTryPrice = usesResets ? plan.reset! : priceToBuyAgain(plan);
+  const nextTryPrice = usesResets ? plan.reset! : plan.again;
 
   const testLines = withoutEmptyLines([
     newLine('first', 1, plan.today),
@@ -107,11 +108,6 @@ export function calculateScenario(plan: ScenarioPlan, choice: Choice): ScenarioO
     earnBack,
     ofMaxLoss: earnBack !== null && plan.maxLoss ? (earnBack / plan.maxLoss) * 100 : null,
   };
-}
-
-/** What the plan costs the second time: the list price when the code only works once. */
-function priceToBuyAgain(plan: ScenarioPlan): number {
-  return plan.codeOnce ? plan.list : plan.today;
 }
 
 /** A line of the bill, with its sum worked out. */

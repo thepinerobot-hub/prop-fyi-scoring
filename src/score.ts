@@ -1,10 +1,11 @@
 /**
  * The score: how the cost of a plan and what can be checked about its firm become one order.
  *
- * A plan is put in order by its counted cost: what it costs to pass, plus a margin in percent for
- * the kind of payout proof its firm has, plus one for weak reviews. Nothing here depends on another
- * plan, so a plan's counted cost only moves when its own price or its own firm's proof does. The
- * score is how a plan stands against the lowest counted cost in its ranking.
+ * A plan is put in order by its counted cost: what the order starts from (`cost.ts`), plus a margin
+ * in percent for the kind of payout proof its firm has, plus one for weak reviews. Nothing here
+ * depends on another plan, so a plan's counted cost only moves when its own price, its own rules or
+ * its own firm's proof do. The score is how a plan stands against the lowest counted cost in its
+ * ranking.
  *
  * The steps, in the order of this file:
  *
@@ -159,9 +160,13 @@ export function calculateFirmPoints(
 
 // ---------- 3. The counted cost, the score and the places ----------
 
-/** What a plan counts as in the order, in whole cents: its cost with the margins on top. */
-export function calculateCountedCost(costUsd: number, margins: Margins): number {
-  return Math.round(costUsd * (1 + margins.payouts / 100) * (1 + margins.reviews / 100));
+/**
+ * What a plan counts as in the order, in whole cents: what the order starts from, with the margins
+ * on top. `base`: the fees until funded for each $1,000 of max loss since version 3, and the cost
+ * before it.
+ */
+export function calculateCountedCost(base: number, margins: Margins): number {
+  return Math.round(base * (1 + margins.payouts / 100) * (1 + margins.reviews / 100));
 }
 
 /**

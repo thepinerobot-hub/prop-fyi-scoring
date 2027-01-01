@@ -4,7 +4,8 @@
  * A group is one market, one type of plan and one account size, such as "futures/1-step/50k". Only
  * plans of the same group are compared. For each group:
  *
- *   1. work out the numbers of every plan (`cost.ts`)
+ *   1. work out the numbers of every plan (`cost.ts`): its cost, the tries its test takes on even
+ *      odds (`tries.ts`), and what the order starts from
  *   2. set aside the plans that get no position, each with its reason (`unranked.ts`)
  *   3. put the others in order by cost
  *   4. when enough firms are left, give places: by the score (`score.ts`), or by the cost alone
@@ -48,7 +49,10 @@ export interface RankRow extends PlanNumbers {
    * without a place, and under a method that orders by cost alone.
    */
   score: number | null;
-  /** What the plan counts as in the order, in dollar cents: its cost with the margins on top. */
+  /**
+   * What the plan counts as in the order, in dollar cents: what the order starts from (`base`) with
+   * the margins on top. Since version 3 that is an amount for each $1,000 of max loss.
+   */
   counted: number | null;
   /** What the order adds to the cost, in percent. */
   margins: Margins | null;
@@ -219,7 +223,8 @@ function placeByScore(ranked: RankRow[], settings: ScoreSettings, context: RankC
       context.now,
     )!;
     row.margins = points.margins;
-    row.counted = calculateCountedCost(row.costUsd!, row.margins);
+    // Never null here: a plan without it was set aside with its reason (`unranked.ts`).
+    row.counted = calculateCountedCost(row.base!, row.margins);
   }
   // The lowest counted cost first. The same counted cost: the order by cost.
   ranked.sort((a, b) => a.counted! - b.counted! || compareCost(a, b, context));

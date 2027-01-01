@@ -1,7 +1,7 @@
 {
   "name": "prop-fyi-scoring",
-  "version": "2.4.0",
-  "description": "The sums behind the rankings on prop.fyi: what a prop firm plan costs to pass, what payout proof and reviews add to it, the score and the places.",
+  "version": "3.0.0",
+  "description": "The sums behind the rankings on prop.fyi: what each $1,000 of max loss costs until a prop firm plan is funded, what payout proof and reviews add to it, the score and the places.",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",

@@ -31,7 +31,7 @@ export interface Fact<T = unknown> {
 }
 
 /**
- * The value of each fact the sums look at. Six are read as values. The others are only counted:
+ * The value of each fact the sums look at. Eight are read as values. The others are only counted:
  * a plan needs enough of the core facts answered before it gets a place.
  */
 export interface PlanValues {
@@ -43,15 +43,17 @@ export interface PlanValues {
   activationFee: number;
   /** When the price comes back, and in what form. */
   refund: 'cash_on_pass' | 'with_first_payout' | 'with_later_payout' | 'credit';
+  /** Percent of the account's size that each phase of the test has to make: [8, 5]. */
+  profitTargets: number[];
   /** Cents: the most the account can lose before it is closed. */
   maxLoss: number;
+  /** Never moves, moves up one time, or trails the profits once a day or tick by tick. */
+  drawdownType: 'static' | 'once' | 'end_of_day' | 'intraday';
   /** Days between payouts. "not_applicable" means the product pays out once and then ends. */
   payoutEvery: number;
   // Core facts that are only counted. Their values are never read here.
-  profitTargets: unknown;
   minDays: unknown;
   timeLimit: unknown;
-  drawdownType: unknown;
   dailyLoss: unknown;
   firstPayout: unknown;
   split: unknown;
@@ -163,6 +165,11 @@ export interface Code {
    * is ranked on, however much it takes off. Left out: nobody earns by it.
    */
   paysTheSite?: boolean | undefined;
+  /**
+   * True: it works only for someone who has not bought from the firm before. It lowers the first
+   * try of a test and no further one. Left out: it works every time.
+   */
+  newCustomersOnly?: boolean | undefined;
 }
 
 // ---------- A firm ----------
