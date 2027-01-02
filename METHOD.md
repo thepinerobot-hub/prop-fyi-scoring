@@ -154,6 +154,15 @@ Three things hold by the way the sum is built, and tests keep them ([test/score.
 
 The trade between cost and payout proof was fixed before any ranking was looked at, as weights: 70 for the price and 30 for payout proof, with 50 price points for each halving of the cost, and 80, 60, 50 and 30 proof points for four kinds of proof. Worked out, that made proof seen lately worth a 12.6% higher cost than proof seen earlier, 19.5% higher than a firm's own figure, and 34.6% higher than no figure. The margins are those three numbers, rounded to 10, 20 and 35.
 
+**Held against what happened to firms, on 2 January 2027.** The margins are a judgement. They were looked at again with 70 firms that closed or stopped paying between 2024 and 2026, and with what the public could see of each before. They stay as they were.
+
+- **What a margin stands for.** What is at stake at a firm is the payout, and that is a lot more than the fee. On even odds an account with a max loss that never moves pays out as much as that max loss before it ends, and one that trails pays out less. At the first places of that day that was $800 for each $1,000 of max loss in the middle case, after the split, and the fees for it were $117. So 20% stands for as much money as four more unpaid payouts in a hundred would cost, 35% for seven, 15% for three and 10% for two.
+- **What the failures say.** Of the firms with a payout on a ledger in the last 30 days 11 in a hundred were gone about a year later, and of those with none there between 10 and 22. About half of the failures cost traders their money. So the failures alone stand for up to six more unpaid payouts in a hundred at a firm without proof.
+- **What they cannot say.** Payouts that a firm refuses are in none of these numbers, because nobody counts them. That is the reason not to go lower.
+- **A figure of its own or none:** the cases are too few to tell the two apart. The step stays, because without it a firm could say nothing and lose nothing.
+- **Reviews hardly warned.** The middle score shortly before the end was 4.2, as at living firms. So they have the smallest say. A score that was taken down was no sign of a failure. It counts as the worst one all the same, or a firm with weak reviews would gain by losing its score.
+- **The ledger shows that a firm pays, and not that it lasts.** Of nine failures with a known account eight had paid in their last week. So 0% is where the other margins are measured from, and no seal.
+
 The first form turned the cost into points from 0 to 100 around the usual cost of a group, and capped them. On real plans that put plans of very different cost at the cap, and they all shared first place. It was replaced the same day by the form above, before anything was public. The trade between cost and proof stayed as it was, and no margin was chosen by looking at which firm it moves.
 
 ### What was decided against

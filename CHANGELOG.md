@@ -2,6 +2,12 @@
 
 A release is named after the version of the method, with a third number for changes that move no ranking.
 
+## 3.0.2 (2 January 2027)
+
+Only words have changed: no sum and no ranking moves.
+
+- METHOD.md says what the margins for payout proof and reviews stand for, and holds them against 70 firms that closed or stopped paying between 2024 and 2026. They stay as they were.
+
 ## 3.0.1 (2 January 2027)
 
 Only words have changed: no sum and no ranking moves.
