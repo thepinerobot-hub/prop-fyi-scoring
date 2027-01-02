@@ -133,12 +133,12 @@ Since this version payouts count in the order.
 | What orders a ranking | Counted cost, lowest first | The cost is the one thing that can be read exactly, for every plan, so it stays the base. What is known about the firm is put on top of it in the same unit, money, so anyone can redo the sum on a napkin |
 | A margin in percent | The same for every plan of a firm | The same proof is worth the same share of the price everywhere, on a $40 plan and on a $900 plan |
 | Margin: audited | 0% | Somebody from outside checked how the firm pays, whatever way it pays |
-| Margin: seen lately | 0% | An outside tracker saw payouts on a public ledger in the last 30 days. The other margins are measured from it |
+| Margin: seen lately | 0% | Payouts stand on a public ledger, the latest in the last 30 days. The other margins are measured from it |
 | Margin: seen earlier | 10% | The same, but the latest payout is 31 to 90 days old. Either the firm pays another way now, or it pays less |
 | Margin: own figure | 20% | The firm says what it paid, and nobody outside checked. It is a claim, but a firm that publishes a figure can be held to it |
 | Margin: none | 35% | The largest margin, and still a margin: no figure is no proof that a firm does not pay, so such a plan is never taken out of a ranking. It is not left without a margin either, which would reward saying nothing |
-| "Lately" | 30 days | The tracker's own window for recent payouts |
-| The tracker no longer counts | after 90 days | A quarter without a payout seen. The firm's own figure, or nothing, is then what is left |
+| "Lately" | 30 days | The window an outside tracker uses for recent payouts |
+| The ledger no longer counts | after 90 days | A quarter without a payout seen. The firm's own figure, or nothing, is then what is left |
 | Review start | 3.5 stars, weighing as much as 100 reviews | The review site's own start value. 100 reviews, so a handful of them cannot carry a firm |
 | Review scale | 3 stars = 0 points, 5 stars = 100 | Nearly every firm sits between 4.2 and 4.8. The scale is fixed and not stretched to the firms on the site, so a firm's points do not move when another firm's do |
 | Shared place | counted costs within 2% | See "Places" |
@@ -167,7 +167,7 @@ The first form turned the cost into points from 0 to 100 around the usual cost o
 
 ## Payout proof
 
-- **Seen by a tracker:** an outside tracker follows the wallets some firms pay from, on a public ledger. A firm that only pays by bank or card leaves no trace there. For such a firm "own figure" is the most it can reach until somebody from outside has checked its payouts.
+- **Seen on a public ledger:** the site counts the payouts there itself when it knows the one account a firm pays from. For a firm that also pays from other wallets it takes the figures of an outside tracker. A firm that only pays by bank or card leaves no trace there. For such a firm "own figure" is the most it can reach until somebody from outside has checked its payouts.
 - **A firm's own figure** is an amount paid, a number of payouts or of traders paid, or the share of accounts that got a payout. A promise about speed is not a figure.
 - **A margin is not a verdict.** It says what can be checked from outside, not whether a firm pays.
 

@@ -22,9 +22,9 @@ export interface ScoreSettings {
    * What the order adds to a plan's cost, in percent, for the kind of payout proof its firm has.
    */
   readonly payoutMargin: Readonly<Record<PayoutProof, number>>;
-  /** A payout that an outside tracker saw this many days ago, or less, counts as "lately". */
+  /** A payout that was seen on a public ledger this many days ago, or less, counts as "lately". */
   readonly latelyDays: number;
-  /** After this many days without a payout seen, the tracker's figures no longer count as proof. */
+  /** After this many days without a payout seen, the ledger no longer counts as proof. */
   readonly seenDays: number;
   /**
    * The most that weak reviews add to a plan's cost, in percent. 0: reviews are switched off,
@@ -130,7 +130,7 @@ const SCORE_2_0: ScoreSettings = {
   // An accountant's report or payouts seen lately are the best proof there is, so they add nothing.
   // No proof at all adds the most, and is still a margin: it does not prove that a firm never pays.
   payoutMargin: { audited: 0, seen_lately: 0, seen: 10, own_figure: 20, none: 35 },
-  // The tracker's own window for recent payouts.
+  // The window an outside tracker uses for recent payouts.
   latelyDays: 30,
   // A quarter of a year without a payout seen.
   seenDays: 90,

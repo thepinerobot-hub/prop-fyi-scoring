@@ -20,7 +20,7 @@ import { DAY_MS, type Method, type ScoreSettings } from './method.ts';
 
 /** What a firm's record says about payouts and reviews, as far as the score needs it. */
 export interface TrustFacts {
-  /** Payouts an outside tracker saw on a public ledger. `latest`: the day of the last one. */
+  /** Payouts that stand on a public ledger. `latest`: the day of the last one. */
   tracked?: { latest: string } | undefined;
   /**
    * What is said about the firm's payouts: by the firm itself ("claim"), on a public ledger, or by
@@ -81,7 +81,7 @@ export function findPayoutProof(
     const daysSincePayout = daysSince(firm.tracked.latest, now);
     if (daysSincePayout <= settings.latelyDays) return 'seen_lately';
     if (daysSincePayout <= settings.seenDays) return 'seen';
-    // Longer ago than that, the tracker no longer proves anything. What the firm says is then left.
+    // Longer ago than that, the ledger no longer proves anything. What the firm says is then left.
   }
 
   const givesOwnFigure = payoutFacts.some((fact) => fact.kind === 'claim' && fact.figure);

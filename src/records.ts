@@ -181,7 +181,7 @@ export type FirmStatus = 'listed' | 'caution' | 'not_ranked' | 'closed';
  * How well a firm's payouts are proven, from the strongest to none.
  *
  * - "audited": someone outside the firm checked its payouts.
- * - "seen_lately": an outside tracker saw a payout on a public ledger, a short time ago.
+ * - "seen_lately": a payout was seen on a public ledger, a short time ago.
  * - "seen": the same, but longer ago.
  * - "own_figure": only the firm's own claim, with a figure in it.
  * - "none": nothing of the above.

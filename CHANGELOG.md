@@ -2,6 +2,13 @@
 
 A release is named after the version of the method, with a third number for changes that move no ranking.
 
+## 3.0.1 (2 January 2027)
+
+Only words have changed: no sum and no ranking moves.
+
+- Payouts on a public ledger no longer all come from an outside tracker. Since 1 January 2027 the site counts them there itself when it knows the one account a firm pays from. For a firm that also pays from other wallets it still takes the tracker's figures.
+- METHOD.md and the comments in the code say so now. Until now they named the tracker alone.
+
 ## 3.0.0 (1 January 2027)
 
 Version 3.0 of the method: the order goes by what each $1,000 of max loss costs until you are funded, on even odds.

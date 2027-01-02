@@ -39,7 +39,7 @@ describe('payout proof', () => {
     expect(proof({ tracked: { latest: day(30) } })).toBe('seen_lately');
     expect(proof({ tracked: { latest: day(31) } })).toBe('seen');
     expect(proof({ tracked: { latest: day(90) } })).toBe('seen');
-    // A tracker that has seen nothing for three months is no proof any more. What the firm itself says is left.
+    // A ledger without a payout for three months is no proof any more. What the firm itself says is left.
     expect(proof({ tracked: { latest: day(91) }, payoutFacts: [claim(true)] })).toBe('own_figure');
     expect(proof({ tracked: { latest: day(91) } })).toBe('none');
     expect(proof({ payoutFacts: [claim(false), claim(true)] })).toBe('own_figure');
